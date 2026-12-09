@@ -7,18 +7,18 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         
-        self.setWindowTitle("DKA calculator")
-        self.setMinimumSize(QSize(200, 200))
-        self.setMaximumSize(QSize(300, 400))
+        self.setWindowTitle("DKA kalkulaator")
         
-        button = QPushButton("Arvuta")
-        button.setCheckable(True)
-        button.clicked.connect(self.the_button_was_clicked)
+        self.button = QPushButton("Arvuta")
+        self.button.clicked.connect(self.the_button_was_clicked)
         
-        self.setCentralWidget(button)
+        self.setCentralWidget(self.button)
         
     def the_button_was_clicked(self):
-        print("Clicked")
+        self.button.setText("Juba arvutatud")
+        self.button.setEnabled(False)
+        
+        self.setWindowTitle("katki")
 
 
 
